@@ -36,5 +36,10 @@ for (let index = 0; index < data.length; index++) {
   }
 }
 
+// A final line with no trailing line feed still gets its verdict.
+if (data.length > 0 && data[data.length - 1] !== 10) {
+  verdicts.push(balanced && expected.length === 0 ? "true" : "false");
+}
+
 const answer = verdicts.length === 0 ? "" : verdicts.join("\n") + "\n";
 writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), answer);
